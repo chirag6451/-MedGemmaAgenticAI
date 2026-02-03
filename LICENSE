@@ -1,0 +1,67 @@
+MIT License
+
+Copyright (c) 2026 Chirag Kansara <chirag@indapoint.com>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+--------------------------------------------------------------------------------
+
+HEALTH AI DEVELOPER FOUNDATIONS (HAI-DEF) NOTICE
+
+This project incorporates models and components from Google's Health AI Developer
+Foundations (HAI-DEF), including MedGemma and MedASR. These components are subject
+to the Health AI Developer Foundations Terms of Use.
+
+HAI-DEF is provided under and subject to the Health AI Developer Foundations
+Terms of Use found at:
+https://developers.google.com/health-ai-developer-foundations/terms
+
+Key Terms:
+
+1. CLINICAL USE RESTRICTION
+   HAI-DEF models are NOT approved for clinical use (diagnosis or treatment of
+   patients) without appropriate Health Regulatory Authorization.
+
+2. PROHIBITED USES
+   Usage must comply with the HAI-DEF Prohibited Use Policy:
+   https://developers.google.com/health-ai-developer-foundations/prohibited-use-policy
+
+3. DISTRIBUTION REQUIREMENTS
+   When distributing HAI-DEF or Model Derivatives, you must:
+   - Include use restrictions as enforceable provisions
+   - Provide recipients a copy of the HAI-DEF Terms of Use
+   - Seek Health Regulatory Authorization when applicable
+   - Include prominent notices for modified files
+
+4. WARRANTY DISCLAIMER
+   HAI-DEF Services and Outputs are provided "AS IS" without warranties of any
+   kind. Google is not furnishing medical advice or healthcare services.
+
+5. SOURCE CODE LICENSE
+   HAI-DEF recipe source code, model inference code, model training code, utility
+   code, and other source code deliverables are licensed under Apache 2.0:
+   https://www.apache.org/licenses/LICENSE-2.0
+
+For the complete terms, visit:
+https://developers.google.com/health-ai-developer-foundations/terms
+
+--------------------------------------------------------------------------------
+
+Author: Chirag Kansara
+Email: chirag@indapoint.com

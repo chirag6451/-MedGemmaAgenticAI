@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedGemma Voice Agent - AI Medical Assistant</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="/static/css/voice-ui.css">
+    <!-- App JS -->
+    <script src="/static/js/app.js" type="module"></script>
+</head>
+
+<body>
+    <!-- Header Section -->
+    <div class="header-section">
+        <div class="container">
+            <div class="brand-logo">
+                <div class="logo-icon">
+                    <i class="bi bi-heart-pulse"></i>
+                </div>
+                <div class="brand-text">
+                    <h1>MedGemma Voice Agent</h1>
+                    <p>AI-Powered Medical Assistant with Voice Interaction</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <div class="voice-agent-card">
+            <!-- Status Bar -->
+            <div class="status-bar">
+                <div class="status-indicator">
+                    <span class="status-dot" id="statusIndicator"></span>
+                    <span id="statusText">Connecting...</span>
+                </div>
+                <div class="connection-status">
+                    <div class="status-badge connected" id="connectionBadge">
+                        <i class="bi bi-wifi"></i>
+                        <span>Connecting to ADK</span>
+                    </div>
+                    <div class="status-badge secure">
+                        <i class="bi bi-shield-check"></i>
+                        <span>Secure Connection</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Voice Animation Container -->
+            <div class="voice-animation-container" id="voiceAnimationContainer">
+                <div class="voice-agent-info" style="margin-bottom: 2rem; max-width: 600px; text-align: center;">
+                    <h5
+                        style="color: var(--primary-dark); font-weight: 700; margin-bottom: 0.75rem; font-size: 1.1rem;">
+                        MedGemma Integration</h5>
+                    <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6;">
+                        Powered by <strong>Google's MedGemma</strong>, a specialized medical LLM, and <strong>Google ADK
+                            (Agent Development Kit)</strong>.
+                        Experience real-time, low-latency bidirectional audio streaming for seamless clinical
+                        consultations.
+                    </p>
+                </div>
+
+                <div class="voice-visualizer" id="voiceVisualizer">
+                    <div class="voice-circle voice-circle-outer"></div>
+                    <div class="voice-circle voice-circle-middle"></div>
+                    <div class="voice-circle voice-circle-inner">
+                        <i class="bi bi-mic-fill" id="micIcon"></i>
+                    </div>
+                </div>
+
+                <div class="voice-bars" id="voiceBars">
+                    <div class="voice-bar"></div>
+                    <div class="voice-bar"></div>
+                    <div class="voice-bar"></div>
+                    <div class="voice-bar"></div>
+                    <div class="voice-bar"></div>
+                    <div class="voice-bar"></div>
+                    <div class="voice-bar"></div>
+                    <div class="voice-bar"></div>
+                </div>
+
+                <div class="voice-status-text">
+                    <h3 id="voiceStatusTitle">Ready to Listen</h3>
+                    <p id="voiceStatusSubtitle">Click "Start Voice" to begin speaking</p>
+                </div>
+            </div>
+
+            <!-- Agent Cards Section (Bootstrap Commands) -->
+            <div class="agent-cards-section" id="agentCardsSection">
+                <div class="agent-cards-header">
+                    <h4><i class="bi bi-lightning-charge"></i> Quick Start Agents</h4>
+                    <p>Click on an agent to start a voice conversation</p>
+                </div>
+                <div class="agent-cards-grid" id="agentCardsGrid">
+                    <!-- Patient Onboarding Agent -->
+                    <div class="agent-card" data-agent="patient-onboarding"
+                        data-command="Start patient onboarding. Collect patient information including name, age, gender, contact details, and medical history.">
+                        <div class="agent-card-icon">
+                            <i class="bi bi-person-plus-fill"></i>
+                        </div>
+                        <div class="agent-card-content">
+                            <h5>Patient Onboarding</h5>
+                            <p>Collect patient demographics, contact info, and medical history for new patient
+                                registration.</p>
+                        </div>
+                        <div class="agent-card-action">
+                            <i class="bi bi-mic-fill"></i>
+                        </div>
+                    </div>
+
+                    <!-- Triage Agent -->
+                    <div class="agent-card" data-agent="triage"
+                        data-command="Start triage assessment. Evaluate patient symptoms and determine urgency level.">
+                        <div class="agent-card-icon triage">
+                            <i class="bi bi-heart-pulse-fill"></i>
+                        </div>
+                        <div class="agent-card-content">
+                            <h5>Symptom Triage</h5>
+                            <p>Assess symptoms and determine urgency level for appropriate care routing.</p>
+                        </div>
+                        <div class="agent-card-action">
+                            <i class="bi bi-mic-fill"></i>
+                        </div>
+                    </div>
+
+                    <!-- Doctor Consultation Agent -->
+                    <div class="agent-card" data-agent="doctor"
+                        data-command="Start doctor consultation. Provide medical consultation based on patient symptoms and history.">
+                        <div class="agent-card-icon doctor">
+                            <i class="bi bi-clipboard2-pulse-fill"></i>
+                        </div>
+                        <div class="agent-card-content">
+                            <h5>Doctor Consultation</h5>
+                            <p>AI-assisted medical consultation with symptom analysis and recommendations.</p>
+                        </div>
+                        <div class="agent-card-action">
+                            <i class="bi bi-mic-fill"></i>
+                        </div>
+                    </div>
+
+                    <!-- Lab Results Agent -->
+                    <div class="agent-card" data-agent="lab"
+                        data-command="Start lab results analysis. Explain and interpret laboratory test results.">
+                        <div class="agent-card-icon lab">
+                            <i class="bi bi-droplet-fill"></i>
+                        </div>
+                        <div class="agent-card-content">
+                            <h5>Lab Results</h5>
+                            <p>Interpret and explain laboratory test results in patient-friendly language.</p>
+                        </div>
+                        <div class="agent-card-action">
+                            <i class="bi bi-mic-fill"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Container -->
+            <div class="chat-container">
+                <div class="chat-messages" id="messages">
+                    <!-- Messages will be added here dynamically -->
+                </div>
+            </div>
+
+            <!-- Input Section -->
+            <div class="input-section">
+                <form id="messageForm">
+                    <div class="input-wrapper">
+                        <div class="input-group-custom">
+                            <textarea class="form-control-custom" id="message" name="message"
+                                placeholder="Type your message here or use voice..." rows="1"
+                                autocomplete="off"></textarea>
+                        </div>
+                        <div class="action-buttons">
+                            <button type="submit" class="btn-custom btn-send" id="sendButton" disabled>
+                                <i class="bi bi-send-fill"></i>
+                                <span>Send</span>
+                            </button>
+                            <button type="button" class="btn-custom btn-voice" id="startAudioButton">
+                                <i class="bi bi-mic-fill"></i>
+                                <span>Start Voice</span>
+                            </button>
+                            <button type="button" class="btn-custom btn-voice-stop hidden" id="stopAudioButton">
+                                <i class="bi bi-stop-fill"></i>
+                                <span>Stop Voice</span>
+                            </button>
+                            <label for="imageUpload" class="btn-custom btn-upload" title="Upload medical image">
+                                <i class="bi bi-upload"></i>
+                                <span>Upload</span>
+                            </label>
+                            <input type="file" id="imageUpload" accept="image/*" class="hidden-input" />
+                            <button type="button" class="btn-custom btn-camera" id="cameraButton">
+                                <i class="bi bi-camera-video-fill"></i>
+                                <span>Camera</span>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Image Preview -->
+                    <div id="imagePreviewContainer" class="image-preview-container hidden">
+                        <div class="image-preview-wrapper">
+                            <img id="imagePreview" src="" alt="Preview" />
+                            <button type="button" id="removeImage" class="remove-image-btn">&times;</button>
+                        </div>
+                        <span id="imageFileName" class="image-file-name"></span>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Features Section -->
+            <div class="features-section">
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <div class="feature-icon medical">
+                            <i class="bi bi-hospital"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h5>Medical Expertise</h5>
+                            <p>Access evidence-based medical information</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon secure">
+                            <i class="bi bi-lock-fill"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h5>Secure & Private</h5>
+                            <p>End-to-end encrypted conversations</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon ai">
+                            <i class="bi bi-cpu"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h5>AI-Powered</h5>
+                            <p>Advanced natural language understanding</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon time">
+                            <i class="bi bi-clock-history"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h5>24/7 Available</h5>
+                            <p>Instant responses anytime, anywhere</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Camera Preview Modal -->
+    <div id="cameraModal" class="modal-overlay hidden">
+        <div class="modal-dialog">
+            <div class="modal-header-custom">
+                <h3><i class="bi bi-camera-video"></i> Camera Preview</h3>
+                <button id="closeCameraModal" class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body-custom">
+                <video id="cameraPreview" autoplay playsinline></video>
+            </div>
+            <div class="modal-footer-custom">
+                <button id="cancelCamera" class="btn-custom btn-secondary-custom">Cancel</button>
+                <button id="captureImage" class="btn-custom btn-send">
+                    <i class="bi bi-camera-fill"></i> Capture & Send
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
